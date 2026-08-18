@@ -1,0 +1,760 @@
+```html
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff8fb3">
+<title>Va tutto bene 💗</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        min-height: 100vh;
+        color: #5a3040;
+        background: linear-gradient(135deg, #fff0f5, #ffdce8, #fff5f8);
+        overflow-x: hidden;
+    }
+
+    /* CUORI SULLO SFONDO */
+    .hearts {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+    }
+
+    .heart {
+        position: absolute;
+        bottom: -60px;
+        font-size: 25px;
+        opacity: .25;
+        animation: floatHeart linear infinite;
+    }
+
+    @keyframes floatHeart {
+        from {
+            transform: translateY(0) rotate(0deg);
+        }
+        to {
+            transform: translateY(-115vh) rotate(360deg);
+        }
+    }
+
+    .heart:nth-child(1) { left: 5%; animation-duration: 12s; }
+    .heart:nth-child(2) { left: 15%; animation-duration: 16s; animation-delay: 2s; }
+    .heart:nth-child(3) { left: 27%; animation-duration: 13s; animation-delay: 4s; }
+    .heart:nth-child(4) { left: 40%; animation-duration: 18s; animation-delay: 1s; }
+    .heart:nth-child(5) { left: 52%; animation-duration: 14s; animation-delay: 5s; }
+    .heart:nth-child(6) { left: 65%; animation-duration: 17s; animation-delay: 3s; }
+    .heart:nth-child(7) { left: 78%; animation-duration: 13s; animation-delay: 6s; }
+    .heart:nth-child(8) { left: 90%; animation-duration: 19s; animation-delay: 2s; }
+
+    .app {
+        position: relative;
+        z-index: 1;
+        width: min(650px, 92%);
+        margin: auto;
+        padding: 35px 0 50px;
+    }
+
+    .card {
+        background: rgba(255,255,255,.86);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255,255,255,.9);
+        border-radius: 28px;
+        padding: 30px;
+        margin-bottom: 20px;
+        box-shadow: 0 15px 40px rgba(174, 70, 105, .12);
+    }
+
+    .hero {
+        text-align: center;
+        padding: 45px 25px;
+    }
+
+    .big-heart {
+        font-size: 60px;
+        animation: heartbeat 1.8s ease-in-out infinite;
+        display: block;
+        margin-bottom: 15px;
+    }
+
+    @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        15% { transform: scale(1.13); }
+        30% { transform: scale(1); }
+        45% { transform: scale(1.08); }
+    }
+
+    h1 {
+        font-size: clamp(2rem, 8vw, 3.4rem);
+        color: #c94f78;
+        margin-bottom: 12px;
+    }
+
+    h2 {
+        color: #bd4d73;
+        margin-bottom: 12px;
+    }
+
+    p {
+        line-height: 1.6;
+        font-size: 1.05rem;
+    }
+
+    .subtitle {
+        color: #805567;
+        margin-bottom: 25px;
+    }
+
+    button {
+        border: none;
+        cursor: pointer;
+        font: inherit;
+        transition: .2s ease;
+    }
+
+    button:active {
+        transform: scale(.96);
+    }
+
+    .primary {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        padding: 17px 24px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #f4779f, #d95782);
+        color: white;
+        font-weight: 700;
+        font-size: 1.1rem;
+        box-shadow: 0 8px 20px rgba(217,87,130,.25);
+    }
+
+    .secondary {
+        width: 100%;
+        padding: 14px;
+        border-radius: 15px;
+        background: #fff0f5;
+        color: #bb4d73;
+        font-weight: 700;
+        margin-top: 10px;
+    }
+
+    /* RESPIRAZIONE */
+    .breathing {
+        text-align: center;
+    }
+
+    .breathing-circle {
+        width: 180px;
+        height: 180px;
+        margin: 25px auto;
+        border-radius: 50%;
+        background: radial-gradient(circle, #ffb5ca, #ef6f98);
+        box-shadow: 0 0 0 15px rgba(239,111,152,.08),
+                    0 0 50px rgba(239,111,152,.25);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-weight: 800;
+        font-size: 1.2rem;
+    }
+
+    .breathing-circle.active {
+        animation: breathing 8s ease-in-out infinite;
+    }
+
+    @keyframes breathing {
+        0%, 100% {
+            transform: scale(.75);
+        }
+        50% {
+            transform: scale(1.15);
+        }
+    }
+
+    .timer {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #c34e75;
+        margin: 10px;
+    }
+
+    .phase {
+        font-size: 1.25rem;
+        font-weight: 700;
+        min-height: 32px;
+    }
+
+    .small {
+        color: #886473;
+        font-size: .9rem;
+        margin-top: 10px;
+    }
+
+    /* GROUNDING */
+    .grounding-step {
+        display: none;
+        text-align: center;
+    }
+
+    .grounding-step.active {
+        display: block;
+    }
+
+    .number {
+        font-size: 3rem;
+        font-weight: 900;
+        color: #d95882;
+        margin: 10px;
+    }
+
+    .grounding-question {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .progress {
+        height: 8px;
+        background: #f8dce6;
+        border-radius: 20px;
+        overflow: hidden;
+        margin: 20px 0;
+    }
+
+    .progress-bar {
+        height: 100%;
+        width: 20%;
+        background: #e86691;
+        transition: width .3s;
+    }
+
+    /* FRASI */
+    .reassurance {
+        text-align: center;
+    }
+
+    .message {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #a94268;
+        min-height: 65px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* PERSONA FIDATA */
+    .contact {
+        background: linear-gradient(135deg, #fff4f7, #ffe5ee);
+    }
+
+    .contact-name {
+        margin: 15px 0;
+        width: 100%;
+        padding: 14px;
+        border: 2px solid #f3c2d1;
+        border-radius: 14px;
+        outline: none;
+        background: white;
+        font-size: 1rem;
+    }
+
+    .contact-name:focus {
+        border-color: #e76c93;
+    }
+
+    .emergency {
+        border: 1px solid #f1c8d4;
+        background: rgba(255,248,250,.9);
+    }
+
+    .emergency p {
+        font-size: .92rem;
+    }
+
+    footer {
+        text-align: center;
+        padding: 10px;
+        color: #936779;
+        font-size: .85rem;
+    }
+
+    @media (max-width: 500px) {
+        .app {
+            padding-top: 15px;
+        }
+
+        .card {
+            padding: 22px;
+            border-radius: 22px;
+        }
+
+        .hero {
+            padding: 35px 20px;
+        }
+
+        .breathing-circle {
+            width: 155px;
+            height: 155px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="hearts">
+    <div class="heart">♥</div>
+    <div class="heart">♡</div>
+    <div class="heart">♥</div>
+    <div class="heart">♡</div>
+    <div class="heart">♥</div>
+    <div class="heart">♡</div>
+    <div class="heart">♥</div>
+    <div class="heart">♡</div>
+</div>
+
+<main class="app">
+
+    <!-- HERO -->
+    <section class="card hero">
+        <span class="big-heart">💗</span>
+
+        <h1>Va tutto bene.</h1>
+
+        <p class="subtitle">
+            Sei al sicuro. Non devi combattere quello che senti.
+            Restiamo qui, un respiro alla volta.
+        </p>
+
+        <button class="primary" onclick="startBreathing()">
+            🌸 Respira con me
+        </button>
+    </section>
+
+    <!-- RESPIRAZIONE -->
+    <section class="card breathing" id="breathingSection">
+
+        <h2>🌬️ Respiriamo insieme</h2>
+
+        <p>
+            Segui il cerchio senza forzarti.
+            Respira lentamente e comodamente.
+        </p>
+
+        <div class="breathing-circle" id="breathingCircle">
+            <span id="breathingText">Pronta?</span>
+        </div>
+
+        <div class="phase" id="phase">Premi "Inizia"</div>
+        <div class="timer" id="timer">--</div>
+
+        <button class="primary" id="breathingButton" onclick="toggleBreathing()">
+            Inizia
+        </button>
+
+        <button class="secondary" onclick="stopBreathing()">
+            Mi fermo
+        </button>
+
+        <p class="small">
+            Non devi fare respiri enormi. L'obiettivo è respirare
+            con calma e senza sforzarti.
+        </p>
+    </section>
+
+    <!-- RASSICURAZIONE -->
+    <section class="card reassurance">
+
+        <h2>💗 Ricordati questo</h2>
+
+        <div class="message" id="message">
+            Sei qui. Questo momento passerà.
+        </div>
+
+        <button class="secondary" onclick="newMessage()">
+            💕 Un'altra frase
+        </button>
+    </section>
+
+    <!-- GROUNDING -->
+    <section class="card">
+
+        <h2>🌷 Torniamo al presente</h2>
+
+        <p>
+            Se la mente corre troppo, prova a guardarti intorno.
+            Non devi fare tutto perfettamente.
+        </p>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div id="groundingContainer">
+
+            <div class="grounding-step active">
+                <div class="number">5</div>
+                <div class="grounding-question">
+                    Cose che puoi vedere
+                </div>
+                <p>
+                    Guarda intorno a te e trova 5 cose che puoi vedere.
+                </p>
+            </div>
+
+            <div class="grounding-step">
+                <div class="number">4</div>
+                <div class="grounding-question">
+                    Cose che puoi toccare
+                </div>
+                <p>
+                    Nota 4 cose che puoi sentire con le mani.
+                </p>
+            </div>
+
+            <div class="grounding-step">
+                <div class="number">3</div>
+                <div class="grounding-question">
+                    Suoni che puoi sentire
+                </div>
+                <p>
+                    Ascolta e individua 3 suoni intorno a te.
+                </p>
+            </div>
+
+            <div class="grounding-step">
+                <div class="number">2</div>
+                <div class="grounding-question">
+                    Profumi che puoi sentire
+                </div>
+                <p>
+                    Nota 2 odori o profumi presenti nell'ambiente.
+                </p>
+            </div>
+
+            <div class="grounding-step">
+                <div class="number">1</div>
+                <div class="grounding-question">
+                    Una cosa buona
+                </div>
+                <p>
+                    Pensa a una cosa che ti fa sentire amata,
+                    al sicuro o tranquilla.
+                </p>
+            </div>
+
+        </div>
+
+        <button class="primary" onclick="nextGrounding()" id="groundingButton">
+            Avanti 🌸
+        </button>
+    </section>
+
+    <!-- CONTATTO -->
+    <section class="card contact">
+
+        <h2>🫶 Non sei sola</h2>
+
+        <p>
+            Se ti fa stare meglio, puoi contattare una persona
+            di cui ti fidi.
+        </p>
+
+        <input
+            class="contact-name"
+            id="contactNumber"
+            type="tel"
+            placeholder="Numero della persona fidata"
+        >
+
+        <button class="primary" onclick="callTrustedPerson()">
+            📞 Chiama la mia persona fidata
+        </button>
+    </section>
+
+    <!-- EMERGENZA -->
+    <section class="card emergency">
+
+        <h2>❤️ Se qualcosa non sembra un normale attacco di panico</h2>
+
+        <p>
+            Un attacco di panico può essere molto intenso e spesso
+            passa con il tempo. Tuttavia, se hai sintomi nuovi,
+            molto diversi dal solito, o pensi che possa esserci
+            un problema medico urgente, chiedi immediatamente
+            aiuto ai servizi di emergenza della tua zona.
+        </p>
+
+        <button class="secondary" onclick="showEmergency()">
+            🚨 Ho bisogno di aiuto urgente
+        </button>
+
+    </section>
+
+    <footer>
+        Fatto con 💗 per ricordarti che non sei sola.
+    </footer>
+
+</main>
+
+<script>
+
+/* =========================
+   RESPIRAZIONE
+   ========================= */
+
+let breathingRunning = false;
+let breathingInterval = null;
+let remaining = 0;
+
+const phases = [
+    {
+        name: "Inspira lentamente",
+        seconds: 4,
+        text: "Inspira"
+    },
+    {
+        name: "Trattieni dolcemente",
+        seconds: 2,
+        text: "Piano"
+    },
+    {
+        name: "Espira lentamente",
+        seconds: 6,
+        text: "Espira"
+    }
+];
+
+let phaseIndex = 0;
+
+function startBreathing() {
+    document.getElementById("breathingSection")
+        .scrollIntoView({ behavior: "smooth" });
+
+    if (!breathingRunning) {
+        setTimeout(toggleBreathing, 500);
+    }
+}
+
+function toggleBreathing() {
+
+    if (breathingRunning) {
+        stopBreathing();
+        return;
+    }
+
+    breathingRunning = true;
+
+    document.getElementById("breathingButton").textContent =
+        "⏸️ Pausa";
+
+    document.getElementById("breathingCircle")
+        .classList.add("active");
+
+    runPhase();
+}
+
+function runPhase() {
+
+    if (!breathingRunning) return;
+
+    const phase = phases[phaseIndex];
+
+    remaining = phase.seconds;
+
+    document.getElementById("phase").textContent =
+        phase.name;
+
+    document.getElementById("breathingText").textContent =
+        phase.text;
+
+    document.getElementById("timer").textContent =
+        remaining;
+
+    breathingInterval = setInterval(() => {
+
+        remaining--;
+
+        document.getElementById("timer").textContent =
+            remaining;
+
+        if (remaining <= 0) {
+
+            clearInterval(breathingInterval);
+
+            phaseIndex =
+                (phaseIndex + 1) % phases.length;
+
+            runPhase();
+        }
+
+    }, 1000);
+}
+
+function stopBreathing() {
+
+    breathingRunning = false;
+
+    clearInterval(breathingInterval);
+
+    phaseIndex = 0;
+
+    document.getElementById("breathingCircle")
+        .classList.remove("active");
+
+    document.getElementById("breathingButton")
+        .textContent = "Inizia";
+
+    document.getElementById("phase")
+        .textContent = "Quando vuoi, possiamo ricominciare.";
+
+    document.getElementById("breathingText")
+        .textContent = "💗";
+
+    document.getElementById("timer")
+        .textContent = "--";
+}
+
+
+/* =========================
+   FRASI RASSICURANTI
+   ========================= */
+
+const messages = [
+    "Sei al sicuro. Questo momento passerà. 💗",
+    "Non devi risolvere tutto adesso.",
+    "Fai solo il prossimo respiro.",
+    "Quello che senti è intenso, ma non durerà per sempre.",
+    "Puoi andare piano. Non c'è fretta.",
+    "Sei più forte di questo momento.",
+    "Lascia che il corpo si calmi con i suoi tempi.",
+    "Non sei sola. C'è qualcuno che ti vuole bene.",
+    "Un minuto alla volta. Un respiro alla volta.",
+    "Puoi semplicemente stare qui e respirare. 🌷"
+];
+
+let lastMessage = -1;
+
+function newMessage() {
+
+    let random;
+
+    do {
+        random =
+            Math.floor(Math.random() * messages.length);
+    } while (random === lastMessage);
+
+    lastMessage = random;
+
+    document.getElementById("message")
+        .textContent = messages[random];
+}
+
+
+/* =========================
+   GROUNDING 5-4-3-2-1
+   ========================= */
+
+let groundingIndex = 0;
+
+function nextGrounding() {
+
+    const steps =
+        document.querySelectorAll(".grounding-step");
+
+    if (groundingIndex < steps.length - 1) {
+
+        steps[groundingIndex]
+            .classList.remove("active");
+
+        groundingIndex++;
+
+        steps[groundingIndex]
+            .classList.add("active");
+
+        const progress =
+            ((groundingIndex + 1) / steps.length) * 100;
+
+        document.getElementById("progressBar")
+            .style.width = progress + "%";
+
+        if (groundingIndex === steps.length - 1) {
+            document.getElementById("groundingButton")
+                .textContent = "💗 Ho finito";
+        }
+
+    } else {
+
+        groundingIndex = 0;
+
+        steps.forEach(step =>
+            step.classList.remove("active")
+        );
+
+        steps[0].classList.add("active");
+
+        document.getElementById("progressBar")
+            .style.width = "20%";
+
+        document.getElementById("groundingButton")
+            .textContent = "Avanti 🌸";
+    }
+}
+
+
+/* =========================
+   PERSONA FIDATA
+   ========================= */
+
+function callTrustedPerson() {
+
+    const number =
+        document.getElementById("contactNumber").value.trim();
+
+    if (!number) {
+
+        alert(
+            "Inserisci prima il numero della persona che vuoi chiamare."
+        );
+
+        return;
+    }
+
+    window.location.href =
+        "tel:" + number;
+}
+
+
+/* =========================
+   EMERGENZA
+   ========================= */
+
+function showEmergency() {
+
+    alert(
+        "Se pensi di essere in una situazione di emergenza " +
+        "o i sintomi sono nuovi o molto diversi dal solito, " +
+        "chiama immediatamente i servizi di emergenza della tua zona " +
+        "o chiedi a qualcuno vicino di aiutarti."
+    );
+}
+
+</script>
+
+</body>
+</html>
+```
